@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Downloader - by lutfidev</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fab fa-tiktok logo-icon"></i>
+                <h1>TikTok <span class="highlight">Downloader</span></h1>
+            </div>
+            <p class="tagline">Download video TikTok tanpa watermark • Gratis • Cepat • Mudah</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <div class="card input-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-link"></i> Tempel Link TikTok</h2>
+                    <p class="card-subtitle">Salin link dari aplikasi TikTok, tempel di sini</p>
+                </div>
+                
+                <div class="input-container">
+                    <div class="url-input-wrapper">
+                        <i class="fas fa-paperclip input-icon"></i>
+                        <input 
+                            type="text" 
+                            id="urlInput" 
+                            placeholder="https://vt.tiktok.com/xxxxx atau https://tiktok.com/@user/video/xxxxx"
+                            autocomplete="off"
+                        >
+                        <button class="clear-btn" id="clearBtn" title="Hapus">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <button class="download-btn" id="downloadBtn">
+                        <i class="fas fa-download"></i>
+                        <span>Download Video</span>
+                    </button>
+                </div>
+
+                <div class="api-info">
+                    <div class="api-badge">
+                        <i class="fas fa-server"></i>
+                        <span>API: <strong>NvidiaBotz</strong></span>
+                    </div>
+                    <div class="api-badge">
+                        <i class="fas fa-bolt"></i>
+                        <span>Tanpa API Key</span>
+                    </div>
+                    <div class="api-badge">
+                        <i class="fas fa-check-circle"></i>
+                        <span>No Watermark</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div class="card loading-card" id="loadingCard" style="display: none;">
+                <div class="loading-content">
+                    <div class="spinner"></div>
+                    <div class="loading-text">
+                        <h3>Sedang memproses video...</h3>
+                        <p>Harap tunggu beberapa saat</p>
+                    </div>
+                </div>
+                <div class="loading-progress">
+                    <div class="progress-bar"></div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="card result-card" id="resultCard" style="display: none;">
+                <div class="card-header result-header">
+                    <h2><i class="fas fa-video"></i> Video Siap Didownload</h2>
+                    <button class="close-btn" id="closeResultBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- Video Preview -->
+                <div class="video-preview" id="videoPreview">
+                    <div class="thumbnail-container">
+                        <img id="videoThumbnail" src="" alt="Video Thumbnail">
+                        <div class="play-overlay">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="duration-badge">
+                            <i class="fas fa-clock"></i>
+                            <span id="videoDuration">0:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Info -->
+                <div class="video-info">
+                    <h3 id="videoTitle">Judul Video TikTok</h3>
+                    
+                    <div class="meta-info">
+                        <div class="meta-item">
+                            <i class="fas fa-user-circle"></i>
+                            <div>
+                                <span class="meta-label">Pembuat</span>
+                                <span id="videoAuthor" class="meta-value">@username</span>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-music"></i>
+                            <div>
+                                <span class="meta-label">Musik</span>
+                                <span id="videoMusic" class="meta-value">Original Sound</span>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <div>
+                                <span class="meta-label">Diproses</span>
+                                <span id="processTime" class="meta-value">Baru saja</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Download Options -->
+                    <div class="download-options">
+                        <h4><i class="fas fa-download"></i> Pilih Kualitas</h4>
+                        
+                        <div class="quality-buttons" id="qualityButtons">
+                            <!-- Options will be added here by JavaScript -->
+                        </div>
+
+                        <div class="direct-download" id="directDownload">
+                            <!-- Direct download button -->
+                        </div>
+                    </div>
+
+                    <!-- Additional Options -->
+                    <div class="extra-options">
+                        <button class="extra-btn" id="copyBtn">
+                            <i class="fas fa-copy"></i> Salin Link
+                        </button>
+                        <button class="extra-btn" id="shareBtn">
+                            <i class="fas fa-share-alt"></i> Bagikan
+                        </button>
+                        <button class="extra-btn" id="newBtn">
+                            <i class="fas fa-plus"></i> Download Lain
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How-to Section -->
+            <div class="card guide-card">
+                <h2><i class="fas fa-graduation-cap"></i> Cara Menggunakan</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Salin Link</h4>
+                            <p>Buka TikTok, klik "Share" lalu "Copy Link"</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Tempel & Download</h4>
+                            <p>Tempel link di atas, klik tombol Download</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Simpan Video</h4>
+                            <p>Pilih kualitas, klik download dan simpan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Aman & Legal</h3>
+                    <p>Hanya untuk konten pribadi, sesuai kebijakan TikTok</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Cepat</h3>
+                    <p>Proses download hanya beberapa detik</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Responsif</h3>
+                    <p>Bisa digunakan di HP, Tablet, dan PC</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fab fa-tiktok"></i>
+                    <span>TikTok Downloader</span>
+                </div>
+                <div class="footer-copyright">
+                    <p>© 2023 <strong class="highlight">Powered by lutfidev</strong></p>
+                    <p class="footer-sub">Tool download TikTok tanpa watermark menggunakan API NvidiaBotz</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link"><i class="fas fa-code"></i> API Docs</a>
+                    <a href="#" class="footer-link"><i class="fas fa-question-circle"></i> Bantuan</a>
+                    <a href="#" class="footer-link"><i class="fas fa-envelope"></i> Kontak</a>
+                </div>
+            </div>
+            <div class="footer-note">
+                <p><i class="fas fa-info-circle"></i> Tool ini hanya untuk keperluan pribadi. Hak cipta tetap milik pembuat konten.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
